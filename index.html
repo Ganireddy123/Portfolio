@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Seethi Ganesh Kumar Reddy — Portfolio</title>
+  <style>
+    :root{
+      --accent:#0ea5a4;
+      --bg:#0f172a;
+      --card:#0b1220;
+      --muted:#94a3b8;
+      --glass: rgba(255,255,255,0.04);
+      --max-width:1100px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background:linear-gradient(180deg,#071024 0%, #071830 60%);
+      color:#e6eef6;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.5;
+      padding:32px 20px;
+      display:flex;justify-content:center;
+    }
+
+    .wrap{width:100%;max-width:var(--max-width);animation:fadeIn 1s ease-in-out}
+    header{display:flex;align-items:center;gap:16px;justify-content:space-between;margin-bottom:28px;animation:slideDown 1s ease}
+    .brand{display:flex;align-items:center;gap:14px}
+    .avatar{width:72px;height:72px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#6ee7b7);display:flex;align-items:center;justify-content:center;font-weight:700;color:#042f2e;animation:popIn 0.8s ease}
+    h1{margin:0;font-size:22px}
+    p.lead{margin:0;color:var(--muted)}
+
+    .grid{display:grid;grid-template-columns:320px 1fr;gap:24px;animation:fadeInUp 1.2s ease}
+
+    .card{background:var(--card);border-radius:12px;padding:18px;box-shadow:0 6px 18px rgba(2,6,23,0.6);transition:transform 0.3s ease, box-shadow 0.3s ease}
+    .card:hover{transform:translateY(-6px);box-shadow:0 10px 24px rgba(2,6,23,0.7)}
+    .section-title{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:10px;animation:fadeInLeft 1s ease}
+    .info-row{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+    .skill{display:inline-block;padding:6px 10px;border-radius:999px;background:var(--glass);color:var(--muted);font-size:13px;margin:6px 6px 0 0;animation:fadeInScale 0.6s ease forwards;opacity:0}
+
+    main .card{padding:20px}
+    .project{border-radius:10px;padding:12px;margin-bottom:12px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));transition:transform 0.3s ease, box-shadow 0.3s ease;animation:fadeInUp 0.8s ease}
+    .project:hover{transform:scale(1.02);box-shadow:0 8px 20px rgba(2,6,23,0.5)}
+    .project h4{margin:0 0 6px 0}
+    .meta{color:var(--muted);font-size:13px}
+
+    .btn{display:inline-flex;gap:8px;align-items:center;padding:10px 14px;border-radius:10px;background:linear-gradient(90deg,var(--accent),#6ee7b7);color:#052f2f;font-weight:600;border:none;cursor:pointer;transition:transform 0.2s ease}
+    .btn:hover{transform:scale(1.05)}
+    .ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)}
+
+    footer{margin-top:18px;color:var(--muted);font-size:13px;text-align:center;animation:fadeIn 2s ease}
+
+    @media (max-width:880px){
+      .grid{grid-template-columns:1fr}
+      header{flex-direction:column;align-items:flex-start;gap:12px}
+      .avatar{width:64px;height:64px}
+    }
+
+    .contact-form{display:grid;gap:8px;animation:fadeInUp 1s ease}
+    input,textarea{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:8px;border-radius:8px;color:inherit;transition:border 0.2s ease}
+    input:focus,textarea:focus{border:1px solid var(--accent);outline:none}
+
+    /* Animations */
+    @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+    @keyframes slideDown{from{transform:translateY(-30px);opacity:0}to{transform:translateY(0);opacity:1}}
+    @keyframes fadeInUp{from{transform:translateY(30px);opacity:0}to{transform:translateY(0);opacity:1}}
+    @keyframes fadeInLeft{from{transform:translateX(-30px);opacity:0}to{transform:translateX(0);opacity:1}}
+    @keyframes fadeInScale{0%{transform:scale(0.8);opacity:0}100%{transform:scale(1);opacity:1}}
+    @keyframes popIn{0%{transform:scale(0);opacity:0}100%{transform:scale(1);opacity:1}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="avatar" id="avatar">SG</div>
+        <div>
+          <h1 id="name">Seethi Ganesh Kumar Reddy</h1>
+          <p class="lead" id="title">Full Stack Developer | Java & Spring Boot | Responsive Web Apps | Optimizing User Experience</p>
+        </div>
+      </div>
+      <div style="display:flex;gap:12px;align-items:center">
+        <button class="btn" id="downloadBtn">Download Resume</button>
+        <a class="ghost btn" href="#contact" style="text-decoration:none">Contact</a>
+      </div>
+    </header>
+
+    <div class="grid">
+      <aside>
+        <div class="card">
+          <div class="section-title">About</div>
+          <p id="about">🚀 From pixel-perfect front ends to rock-solid Spring Boot APIs, I build web tools that make life easier.👇
+
+I’m a recent grad turned full-stack developer, pairing creativity with structured thinking.
+
+Skills snapshot
+• Java & Spring Boot 💻
+• HTML/CSS/JS for responsive layouts 🎨
+• Python scripts to automate dull tasks 🐍
+• MySQL for tidy data flows 📂
+• Cloud security with Zscaler ☁️🔒
+
+ </p>
+
+          <div style="height:12px"></div>
+          <div class="section-title">Contact</div>
+          <div class="info-row"><strong>Email:</strong><span id="email" style="color:var(--muted);margin-left:6px">ganireddy548@gmail.com</span></div>
+          <div class="info-row"><strong>Phone:</strong><span id="phone" style="color:var(--muted);margin-left:6px">+91 9492777967</span></div>
+          <div class="info-row"><strong>Location:</strong><span id="location" style="color:var(--muted);margin-left:6px">Madanapalle, India</span></div>
+
+          <div style="height:12px"></div>
+          <div class="section-title">Skills</div>
+          <div id="skills">
+            <span class="skill">Java</span>
+            <span class="skill">React</span>
+            <span class="skill">Node.js</span>
+            <span class="skill">Spring Boot</span>
+            <span class="skill">HTML</span>
+            <span class="skill">CSS</span>
+            <span class="skill">MySQL</span>
+            <span class="skill">Git & GitHub</span>
+            <span class="skill">API</span>
+          </div>
+
+          <div style="height:12px"></div>
+          <div class="section-title">Education</div>
+          <div style="color:var(--muted);font-size:14px" id="education">B.Tech — Computer Science, JNTUA (2025)</div>
+        </div>
+
+        <div style="height:14px"></div>
+        <div class="card">
+          <div class="section-title">Languages</div>
+          <div style="color:var(--muted)">English • Hindi</div>
+
+          <div style="height:12px"></div>
+          <div class="section-title">Social</div>
+          <div style="color:var(--muted);display:flex;flex-direction:column;gap:6px">
+            <a id="github" href="https://github.com/Ganireddy123?tab=repositories" style="color:var(--muted);text-decoration:none">GitHub</a>
+            <a id="linkedin" href="https://www.linkedin.com/in/ganireddy94/" style="color:var(--muted);text-decoration:none">LinkedIn</a>
+            <a id="website" href="https://www.instagram.com/mr__ganesh_reddy?igsh=MTZreXl0aXZtcnVoMQ==" style="color:var(--muted);text-decoration:none">Instagram</a>
+          </div>
+        </div>
+      </aside>
+
+      <main>
+        <div class="card">
+          <div class="section-title">Experience</div>
+          <div id="experience">
+            <div class="project">
+              <h4>Java Full Stack Developer - Intern @ GTec Jainx</h4>
+              <div class="meta">Jan 2025 — Jun 2025 • Onsite</div>
+              <p style="margin-top:8px;color:var(--muted)">Worked on SPA features and accessible UI using React.</p>
+              <h4> Full Stack Developer - Intern @ Elewayte</h4>
+              <div class="meta">Jan 2025 — Apr 2025 • Remote</div>
+              <p style="margin-top:8px;color:var(--muted)">Developed responsive web applications and optimized backend APIs.</p>
+              <h4> Full Stack Developer - Intern @ Black Bucks</h4>
+              <div class="meta">Jun 2025 — Aug 2025 • Remote</div>
+              <p style="margin-top:8px;color:var(--muted)">Contributed to full-stack features using Java, Spring Boot, and React.</p>
+              <h4> Web Developer - Intern @ OctaNet</h4>
+              <div class="meta">Jun 2025 — July 2025 • Remote</div>
+              <p style="margin-top:8px;color:var(--muted)">Designed and developed frontend components ensuring cross-browser compatibility.</p>
+            </div>
+          </div>
+
+          <div class="section-title">Projects</div>
+          <div id="projects">
+            <div class="project">
+              <h4>Online Movie Ticket Booking System</h4>
+              <div class="meta">Tech: React, Node.js, Java , Spring Boot</div>
+              <p style="margin-top:8px;color:var(--muted)">Developed a full-stack application for booking movie tickets online, featuring user authentication, seat selection, and payment integration.</p>
+            </div>
+          </div>
+
+          <div class="section-title">Certifications & Awards</div>
+          <div style="color:var(--muted)" id="certs">HTML Certified — 2024</div>
+          <div style="color:var(--muted)" id="certs">CSS Certified — 2024</div>
+          <div style="color:var(--muted)" id="certs">Cloud Security Certified — 2024</div>
+          <div style="color:var(--muted)" id="certs">Cyber Security Certified — 2024</div>
+          <div style="color:var(--muted)" id="certs">Cloud Computing Certified — 2024</div>
+          <div style="color:var(--muted)" id="certs">Deep Learning Certified — 2024</div>
+        </div>
+
+        <div style="height:12px"></div>
+        <div class="card" id="contact">
+          <div class="section-title">Contact Me</div>
+          <form class="contact-form" onsubmit="sendMessage(event)">
+            <input id="cname" placeholder="Your name" required>
+            <input id="cemail" placeholder="Your email" required>
+            <textarea id="cmessage" placeholder="Message" rows="4" required></textarea>
+            <div style="display:flex;gap:8px;align-items:center">
+              <button class="btn" type="submit">Send</button>
+              <div id="formStatus" style="color:var(--muted);font-size:13px"></div>
+            </div>
+          </form>
+        </div>
+      </main>
+    </div>
+
+    <footer>
+      Built with ❤️ • Replace placeholders with details from your resume.
+    </footer>
+  </div>
+
+  <script>
+    function sendMessage(e){
+      e.preventDefault();
+      const name=document.getElementById('cname').value;
+      const email=document.getElementById('cemail').value;
+      const message=document.getElementById('cmessage').value;
+      document.getElementById('formStatus').innerText = 'Message copied to clipboard (demo).';
+      navigator.clipboard && navigator.clipboard.writeText(`From: ${name} <${email}>\n\n${message}`)
+      setTimeout(()=> document.getElementById('formStatus').innerText='',3000)
+      e.target.reset();
+    }
+
+    document.addEventListener("DOMContentLoaded",()=>{
+      const skills=document.querySelectorAll('.skill');
+      skills.forEach((s,i)=>{
+        setTimeout(()=>{s.style.opacity=1;s.style.transform='scale(1)'},i*150);
+      });
+    });
+  </script>
+</body>
+</html>
